@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variabilidade do ritmo de corrida — Maratona feminina Paris 2024 · TCC Pedro Moreira Nascimento</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body>
+
+<div id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="#8CC63F" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 13a9 9 0 0 0 7 8M21 11a9 9 0 0 0-7-8"/></svg>Gire o celular para ver os slides em tela cheia · toque ou deslize para avançar</div>
+<div id="help" class="no-print">→ / espaço avança · ← volta · Esc: todos os slides · P: modo apresentador · F: tela cheia</div>
+
+<div id="stage">
+
+<!-- ============ 01 · CAPA ============ -->
+<section class="slide s-cover" data-section="Largada" data-title="Capa">
+  <div class="cover-left">
+    <img class="cover-logo" src="assets/uftm-logo.png" alt="Universidade Federal do Triângulo Mineiro">
+    <div class="cover-meta-top">Bacharelado em Educação Física<br>Trabalho de Conclusão de Curso</div>
+    <h1 class="cover-title">Variabilidade do ritmo de corrida segundo o nível de desempenho na <span>maratona feminina</span> das Olimpíadas de Paris 2024</h1>
+    <div class="cover-people">
+      <div><span class="label">Discente</span><b>Pedro Moreira Nascimento</b></div>
+      <div><span class="label">Orientador</span><b>Prof. Dr. Rodney Coelho da Paixão</b></div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <svg id="cover-chart" viewBox="0 0 760 760"></svg>
+  </div>
+</section>
+
+<!-- ============ 02 · INTRODUÇÃO · origem ============ -->
+<section class="slide" data-section="Introdução" data-title="Da batalha à maratona olímpica feminina">
+  <div class="kicker">Introdução</div>
+  <h2 class="title">Da batalha à maratona olímpica feminina</h2>
+  <div class="body">
+    <div class="timeline">
+      <div class="tl-line"><i></i></div>
+      <div class="tl-item">
+        <div class="tl-year">490 a.C.</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><b>Batalha de Maratona.</b> Segundo Heródoto, o mensageiro Filípides correu cerca de 240 km, de Atenas a Esparta, para pedir ajuda militar.<br><span class="tl-sub">A famosa corrida de ~40 km até Atenas para anunciar a vitória só aparece em relatos posteriores.</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1894</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text"><b>Michel Bréal</b> propõe a maratona como prova dos primeiros Jogos Olímpicos modernos.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1981</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text">O <b>COI aprova</b> a inclusão da maratona feminina no programa olímpico.</div>
+      </div>
+      <div class="tl-item accent">
+        <div class="tl-year">1984</div>
+        <div class="tl-dot"></div>
+        <div class="tl-text">Até então, a prova olímpica <b>mais longa para mulheres era de 1.500 m</b>. <span class="cite">(WORLD ATHLETICS, 2024)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · INTRODUÇÃO · pacing ============ -->
+<section class="slide" data-section="Introdução" data-title="Pacing: como o ritmo é distribuído">
+  <div class="kicker">Introdução</div>
+  <h2 class="title">Pacing: como o ritmo é distribuído</h2>
+  <div class="body">
+    <p class="lead p-lead">O desempenho em uma maratona é <b>multifatorial</b>. <span class="cite">(FOSTER et al., 2023)</span><br>
+    <b>Pacing</b> é a distribuição e a regulação do ritmo (<i>pace</i>) ao longo da competição. <span class="cite">(ABBISS; LAURSEN, 2008)</span></p>
+    <div class="pacing-grid">
+      <div class="pacing-card" data-kind="flat"><svg viewBox="0 0 460 250"></svg><h3>Ritmo constante</h3><p>O pace se mantém semelhante do início ao fim.</p></div>
+      <div class="pacing-card" data-kind="neg"><svg viewBox="0 0 460 250"></svg><h3>Aceleração progressiva</h3><p>A atleta fica mais rápida ao longo da prova.</p></div>
+      <div class="pacing-card" data-kind="pos"><svg viewBox="0 0 460 250"></svg><h3>Desaceleração</h3><p>A atleta começa mais rápida e perde ritmo no final.</p></div>
+    </div>
+    <div class="pacing-axis note">Eixo vertical: pace (s/km) — <b>para cima = mais lento</b> · Eixo horizontal: distância</div>
+  </div>
+</section>
+
+<!-- ============ 04 · INTRODUÇÃO · CV ============ -->
+<section class="slide" data-section="Introdução" data-title="Como medir a variabilidade: o CV">
+  <div class="kicker">Introdução</div>
+  <h2 class="title">Como medir a variabilidade: o CV</h2>
+  <div class="body">
+    <div class="cols c-7-5">
+      <div class="cv-chart-wrap">
+        <div class="cv-controls">
+          <div class="toggle" id="cv-toggle">
+            <button data-who="a" class="on">Gardadi · 10ª</button>
+            <button data-who="b">Julien · 74ª</button>
+          </div>
+          <button class="btn" id="cv-shuffle">Embaralhar os trechos</button>
+        </div>
+        <svg id="cv-chart" viewBox="0 0 1000 560"></svg>
+      </div>
+      <div class="stack center-v cv-side">
+        <div class="cv-readout card">
+          <div class="label">Coeficiente de variação</div>
+          <div class="cv-value bignum"><span id="cv-num">2,8</span><small>%</small></div>
+          <div class="cv-formula mono">CV = DP ÷ média × 100</div>
+        </div>
+        <ul class="bullets cv-bullets">
+          <li>Relaciona a dispersão dos ritmos parciais à <b>média individual</b>. <span class="cite">(CUK et al., 2024)</span></li>
+          <li>Mostra <b>o quanto</b> o ritmo oscila entre os segmentos.</li>
+          <li class="cv-limit">Não indica <b>quando</b> ocorreram as acelerações e desacelerações.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · JUSTIFICATIVA ============ -->
+<section class="slide" data-section="Justificativa" data-title="Por que estudar esta prova?">
+  <div class="kicker">Justificativa</div>
+  <h2 class="title">Por que estudar esta prova?</h2>
+  <div class="body">
+    <div class="just-grid">
+      <div class="just-card">
+        <div class="just-k">Paris 2024 · masculino</div>
+        <div class="just-big">Mais estáveis</div>
+        <p>Menor variabilidade entre os mais bem classificados. <span class="cite">(SANTOS, 2025)</span></p>
+        <div class="just-q">E na prova feminina?</div>
+      </div>
+      <div class="just-card">
+        <div class="just-k">Percurso</div>
+        <svg class="just-hill" viewBox="0 0 300 70"><path d="M0,60 C40,58 60,30 90,32 S130,58 160,50 S210,8 240,14 S280,52 300,56"/></svg>
+        <p>Subidas e descidas relevantes ao longo do traçado. <span class="cite">(SALIOU; MESTRALLET, 2024)</span></p>
+      </div>
+      <div class="just-card">
+        <div class="just-k">Ciência do esporte</div>
+        <div class="just-big"><span data-count="34">34</span>%</div>
+        <p>dos participantes são mulheres, e só <b><span data-count="6">6</span>%</b> dos estudos são exclusivamente femininos. <span class="cite">(COWLEY et al., 2021)</span></p>
+      </div>
+      <div class="just-card">
+        <div class="just-k">A disparidade persiste</div>
+        <div class="just-big">39% <i>→</i> <span data-count="43.95" data-dec="2">43,95</span>%</div>
+        <p>de participação feminina na última década. <span class="cite">(OSE et al., 2025)</span></p>
+      </div>
+    </div>
+    <div class="question">
+      <div class="q-mark">?</div>
+      <p>A variabilidade do ritmo de corrida <b>difere</b> entre atletas com diferentes níveis de desempenho na maratona feminina das Olimpíadas de Paris 2024?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · OBJETIVOS ============ -->
+<section class="slide" data-section="Objetivos" data-title="Objetivos">
+  <div class="kicker">Objetivos</div>
+  <h2 class="title">Objetivos</h2>
+  <div class="body vcenter">
+    <div class="obj-general">
+      <div class="label">Geral</div>
+      <p><span class="verb">Analisar</span> a variabilidade do ritmo de corrida e sua relação com o nível de desempenho das atletas na maratona feminina de Paris 2024.</p>
+    </div>
+    <div class="obj-spec">
+      <div class="label">Específicos</div>
+      <div class="obj-row">
+        <div class="obj-n">1</div>
+        <p><span class="verb">Caracterizar</span> o desempenho e a variabilidade do ritmo pelo tempo total, pace médio e CV do pace.</p>
+      </div>
+      <div class="obj-row">
+        <div class="obj-n">2</div>
+        <p><span class="verb">Comparar</span> o CV do pace entre quatro grupos definidos pela classificação final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · MÉTODOS · amostra ============ -->
+<section class="slide" data-section="Métodos" data-title="Delineamento e participantes">
+  <div class="kicker">Métodos</div>
+  <h2 class="title">Delineamento e participantes</h2>
+  <div class="body">
+    <div class="cols c-5-7">
+      <div class="stack m-facts">
+        <div class="m-fact"><div class="label">Delineamento</div><p>Estudo <b>observacional e retrospectivo</b>, com dados secundários de domínio público.</p></div>
+        <div class="m-fact"><div class="label">Prova</div><p>Maratona feminina dos Jogos Olímpicos de Paris 2024, disputada em <b>11 de agosto de 2024</b>.</p></div>
+        <div class="m-fact"><div class="label">Fonte dos dados</div><p>Resultados oficiais com tempos intermediários. <span class="cite">(WORLD ATHLETICS, 2024)</span></p></div>
+      </div>
+      <div class="sample-wrap">
+        <div class="sample-head"><span class="bignum sample-n">80</span><p>corredoras que completaram os 42,195 km<br><span class="note">não concluintes (DNF) fora da amostra</span></p></div>
+        <svg id="sample-dots" viewBox="0 0 1000 470"></svg>
+        <p class="note sample-note">Quatro grupos de 20 atletas. A divisão por colocação é uma estratificação operacional do nível de desempenho nesta prova, não uma medida independente de aptidão física.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · MÉTODOS · pace e CV ============ -->
+<section class="slide" data-section="Métodos" data-title="Do tempo de passagem ao CV">
+  <div class="kicker">Métodos</div>
+  <h2 class="title">Do tempo de passagem ao CV</h2>
+  <div class="body">
+    <div class="pipe-head">
+      <p class="lead">Exemplo real, passo a passo: <b>Sifan Hassan</b> (NED), campeã olímpica · 2:22:55</p>
+    </div>
+    <div class="pipe" id="pipe"></div>
+    <div class="pipe-foot">
+      <div class="pipe-cv card"><span class="label">CV da atleta</span><span class="mono" id="pipe-cv"></span></div>
+      <ul class="pipe-notes note">
+        <li>DP amostral (n − 1) dos nove valores de pace.</li>
+        <li>O último trecho (2,195 km) é normalizado por km, mas tem o mesmo peso dos trechos de 5 km.</li>
+        <li>A passagem da meia-maratona não foi usada como segmento.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 · MÉTODOS · estatística ============ -->
+<section class="slide" data-section="Métodos" data-title="Análise estatística">
+  <div class="kicker">Métodos</div>
+  <h2 class="title">Análise estatística</h2>
+  <div class="body vcenter">
+    <div class="flow">
+      <div class="flow-step"><div class="flow-n">1</div><h3>Descrição</h3><p>Dados apresentados em <b>média ± desvio-padrão</b>.</p></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step"><div class="flow-n">2</div><h3>Teste de Levene</h3><p>Variâncias <b>heterogêneas</b> entre os grupos.</p></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step key"><div class="flow-n">3</div><h3>ANOVA de Welch</h3><p>Compara as médias de CV <b>sem exigir variâncias iguais</b>.</p></div>
+      <div class="flow-arrow"></div>
+      <div class="flow-step key"><div class="flow-n">4</div><h3>Games-Howell</h3><p><i>Post hoc</i> para comparar os grupos <b>par a par</b>.</p></div>
+    </div>
+    <div class="flow-meta">
+      <div class="card"><span class="label">Significância</span><span class="bignum">p &lt; 0,05</span></div>
+      <div class="card"><span class="label">Software</span><span class="bignum">Jamovi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · RESULTADOS · tabela ============ -->
+<section class="slide" data-section="Resultados" data-title="Desempenho e CV por grupo">
+  <div class="kicker">Resultados</div>
+  <h2 class="title">Desempenho e CV por grupo</h2>
+  <div class="body">
+    <div class="abnt">
+      <p class="abnt-title"><b>Tabela 1</b> – Tempo total, pace médio e coeficiente de variação (CV) do pace por grupo de desempenho.</p>
+      <table class="t1" id="t1">
+        <thead><tr><th>Grupo (n = 20)</th><th>Tempo total (h:min:s)</th><th>Pace médio (min:s/km)</th><th class="cvcol">CV do pace (%)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="abnt-foot">Valores expressos em média ± desvio-padrão. G1: 1ª–20ª colocação; G2: 21ª–40ª; G3: 41ª–60ª; G4: 61ª–80ª. O CV foi calculado individualmente em s/km para os nove segmentos, incluindo o último de 2,195 km após normalização pela distância.<br>Fonte: elaborada pelo autor com dados de World Athletics (2024).</p>
+    </div>
+    <p class="t1-take">O tempo total médio aumentou progressivamente de G1 para G4 — e o <b>CV foi menor nos dois primeiros grupos</b>.</p>
+  </div>
+</section>
+
+<!-- ============ 11 · RESULTADOS · comparação ============ -->
+<section class="slide" data-section="Resultados" data-title="Comparação entre os grupos">
+  <div class="kicker">Resultados</div>
+  <h2 class="title">Comparação entre os grupos</h2>
+  <div class="body">
+    <div class="cols c-7-5">
+      <svg id="cmp-bars" viewBox="0 0 1000 620"></svg>
+      <div class="stack center-v">
+        <div class="welch card">
+          <div class="label">ANOVA de Welch</div>
+          <div class="bignum welch-n">F = 9,66</div>
+          <div class="welch-p">p &lt; 0,001</div>
+        </div>
+        <div class="matrix-wrap">
+          <div class="label">Games-Howell · valores de p</div>
+          <table class="matrix" id="ph-matrix"></table>
+          <p class="note"><span class="sig-key"></span> diferença significativa (p &lt; 0,05)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 · RESULTADOS · distribuição ============ -->
+<section class="slide" data-section="Resultados" data-title="Distribuição do CV — as 80 atletas">
+  <div class="kicker">Resultados</div>
+  <h2 class="title">Distribuição do CV — as 80 atletas</h2>
+  <div class="body">
+    <div class="cols c-7-5 dist-cols">
+      <svg id="box-chart" viewBox="0 0 1060 640"></svg>
+      <div class="stack center-v">
+        <ul class="bullets">
+          <li><b class="g1">G1</b> e <b class="g2">G2</b>: valores mais <b>concentrados</b>, em torno de 4%.</li>
+          <li><b class="g4">G4</b>: <b>maior dispersão</b> entre as atletas.</li>
+          <li class="dist-out">Uma atleta do G4 com CV muito elevado amplia a dispersão do grupo.</li>
+        </ul>
+        <p class="note hint">Cada ponto é uma atleta · passe o mouse para identificar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 · RESULTADOS · segmentos ============ -->
+<section class="slide" data-section="Resultados" data-title="O ritmo ao longo do percurso">
+  <div class="kicker">Resultados</div>
+  <h2 class="title">O ritmo ao longo do percurso</h2>
+  <div class="body">
+    <div class="cols c-7-5 seg-cols">
+      <div>
+        <div class="seg-legend" id="seg-legend"></div>
+        <svg id="seg-chart" viewBox="0 0 1060 590"></svg>
+      </div>
+      <div class="stack center-v seg-side">
+        <div class="seg-key card"><p><b>Acima de 100%</b>: mais lenta que a própria média<br><b>Abaixo de 100%</b>: mais rápida</p></div>
+        <ul class="bullets">
+          <li class="seg-b1">Comportamentos distintos entre os grupos, principalmente nos <b>segmentos iniciais e finais</b>.</li>
+          <li class="seg-b2">Oscilações nos mesmos trechos para todos os grupos.</li>
+        </ul>
+        <p class="note">Análise descritiva, sem testes estatísticos entre segmentos. Clique na legenda para isolar um grupo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 · DISCUSSÃO 1 ============ -->
+<section class="slide" data-section="Discussão" data-title="Ritmo estável, melhor classificação">
+  <div class="kicker">Discussão</div>
+  <h2 class="title">Ritmo estável, melhor classificação</h2>
+  <div class="body">
+    <div class="cols c-2">
+      <div class="stack">
+        <div class="disc-main card">
+          <div class="label">Achado principal</div>
+          <p><b class="g1">G1</b> e <b class="g2">G2</b> tiveram CV de cerca de <b>4%</b>, menor que <b class="g3">G3</b> e <b class="g4">G4</b>.</p>
+        </div>
+        <ul class="bullets">
+          <li class="d-lit"><b>Concorda com a literatura:</b> ritmo mais estável nos mais rápidos. <span class="cite">(SANTOS-LOZANO et al., 2014; RISTANOVIĆ et al., 2023)</span></li>
+          <li class="d-tat"><b>A tática importa:</b> em provas de elite há formação de grupos, perda de contato e decisões táticas. O ritmo não é só fisiologia. <span class="cite">(RENFREE; ST CLAIR GIBSON, 2013; HANLEY, 2016)</span></li>
+        </ul>
+      </div>
+      <div class="pack-wrap">
+        <div class="label">Nos dados: as 5 primeiras colocadas</div>
+        <svg id="pack-chart" viewBox="0 0 860 500"></svg>
+        <p class="note">Pace relativo à média individual. Os perfis praticamente se sobrepõem: as cinco correram juntas, em grupo, até os 40 km.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 · DISCUSSÃO 2 ============ -->
+<section class="slide" data-section="Discussão" data-title="Como interpretar o CV">
+  <div class="kicker">Discussão</div>
+  <h2 class="title">Como interpretar o CV</h2>
+  <div class="body vcenter">
+    <div class="disc2-grid">
+      <div class="d2 card">
+        <div class="d2-n">01</div>
+        <h3>Paris masculino</h3>
+        <p>Santos (2025) encontrou a <b>mesma direção</b> dos resultados, mas não é possível comparar os números nem os sexos.</p>
+      </div>
+      <div class="d2 card">
+        <div class="d2-n">02</div>
+        <h3>Percurso</h3>
+        <p>Paris tem subidas e descidas <span class="cite">(SALIOU; MESTRALLET, 2024)</span>. <b>Oscilar mais não é necessariamente estratégia ruim</b>: pode ser adaptação ao terreno.</p>
+      </div>
+      <div class="d2 card">
+        <div class="d2-n">03</div>
+        <h3>O que o CV não diz</h3>
+        <p>O CV resume a oscilação, mas <b>não informa o sentido, o momento nem a causa</b> das mudanças.</p>
+      </div>
+      <div class="d2 card">
+        <div class="d2-n">04</div>
+        <h3>Pace × velocidade</h3>
+        <p>O CV do pace (s/km) e o CV da velocidade (km/h) <b>não são numericamente equivalentes</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16 · LIMITAÇÕES ============ -->
+<section class="slide" data-section="Limitações" data-title="Limitações">
+  <div class="kicker">Limitações</div>
+  <h2 class="title">Limitações</h2>
+  <div class="body vcenter">
+    <div class="lim-grid">
+      <div class="lim"><span class="lim-n">1</span><p>Análise de <b>uma única prova</b>.</p></div>
+      <div class="lim"><span class="lim-n">2</span><p>Grupos definidos pela <b>própria classificação final</b>.</p></div>
+      <div class="lim"><span class="lim-n">3</span><p>Sem ajuste para <b>inclinação, clima ou tática</b>.</p></div>
+      <div class="lim"><span class="lim-n">4</span><p>Segmentos <b>relativamente longos</b> (5 km).</p></div>
+      <div class="lim"><span class="lim-n">5</span><p>Último trecho (2,195 km) com <b>o mesmo peso</b> dos trechos de 5 km no CV.</p></div>
+      <div class="lim"><span class="lim-n">6</span><p>Uma atleta do G4 com tempo muito superior às demais, <b>ampliando a dispersão</b> do grupo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17 · CONCLUSÃO ============ -->
+<section class="slide s-concl" data-section="Conclusão" data-title="Conclusão">
+  <div class="kicker">Conclusão</div>
+  <h2 class="title">Conclusão</h2>
+  <div class="body vcenter">
+    <div class="concl-list">
+      <div class="concl"><p>A variabilidade do pace <b>diferiu</b> entre os grupos de desempenho.</p></div>
+      <div class="concl"><p>As <b>40 primeiras colocadas</b> apresentaram menor CV do que as atletas entre a 41ª e a 80ª posição.</p></div>
+      <div class="concl"><p>Maior regularidade do ritmo esteve <b>associada</b> a melhor classificação, sem demonstrar causalidade.</p></div>
+      <div class="concl last"><p>Altimetria e contexto tático devem ser considerados na interpretação.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 18 · REFERÊNCIAS ============ -->
+<section class="slide" data-section="Referências" data-title="Referências">
+  <div class="kicker">Referências</div>
+  <h2 class="title">Referências</h2>
+  <div class="body refs">
+    <p>ABBISS, C. R.; LAURSEN, P. B. Describing and understanding pacing strategies during athletic competition. <b>Sports Medicine</b>, v. 38, n. 3, p. 239–252, 2008. DOI: https://doi.org/10.2165/00007256-200838030-00004.</p>
+    <p>COWLEY, E. S.; OLENICK, A. A.; MCNULTY, K. L.; ROSS, E. Z. “Invisible sportswomen”: the sex data gap in sport and exercise science research. <b>Women in Sport and Physical Activity Journal</b>, v. 29, n. 2, p. 146–151, 2021. DOI: https://doi.org/10.1123/wspaj.2021-0028.</p>
+    <p>CUK, I.; MARKOVIC, S.; WEISS, K.; KNECHTLE, B. Running variability in marathon—evaluation of the pacing variables. <b>Medicina</b>, v. 60, n. 2, art. 218, 2024. DOI: https://doi.org/10.3390/medicina60020218.</p>
+    <p>FOSTER, C. et al. Competition between desired competitive result, tolerable homeostatic disturbance, and psychophysiological interpretation determines pacing strategy. <b>International Journal of Sports Physiology and Performance</b>, v. 18, n. 4, p. 335–346, 2023. DOI: https://doi.org/10.1123/ijspp.2022-0171.</p>
+    <p>HANLEY, B. Pacing, packing and sex-based differences in Olympic and IAAF World Championship marathons. <b>Journal of Sports Sciences</b>, v. 34, n. 17, p. 1675–1681, 2016. DOI: https://doi.org/10.1080/02640414.2015.1132841.</p>
+    <p>OSE, B. et al. Where are all the female participants in Sports and Exercise Medicine research? A decade later. <b>The American Journal of Sports Medicine</b>, v. 53, n. 8, p. 2022–2028, 2025. DOI: https://doi.org/10.1177/03635465241278350.</p>
+    <p>RENFREE, A.; ST CLAIR GIBSON, A. Influence of different performance levels on pacing strategy during the women’s World Championship marathon race. <b>International Journal of Sports Physiology and Performance</b>, v. 8, n. 3, p. 279–285, 2013. DOI: https://doi.org/10.1123/ijspp.8.3.279.</p>
+    <p>RISTANOVIĆ, L. et al. The pacing differences in performance levels of marathon and half-marathon runners. <b>Frontiers in Psychology</b>, v. 14, art. 1273451, 2023. DOI: https://doi.org/10.3389/fpsyg.2023.1273451.</p>
+    <p>SALIOU, A.; MESTRALLET, J. What makes Paris 2024 a race to records? Part 2: the pacing strategy. <b>World Athletics Endurance Medicine</b>, 16 nov. 2024. Disponível em: https://worldathletics.org/waendurancemedicine/news/what-makes-paris-2024-a-race-to-records-part-2-the-pacing-strategy. Acesso em: 05 ago. 2026.</p>
+    <p>SANTOS, Rayanne Luiza Ribeiro dos. <b>Análise de pacing na maratona olímpica de Paris 2024</b>. Orientador: Rodney Coelho da Paixão. 2025. 16 f. Trabalho de Conclusão de Curso (Graduação em Educação Física) – Universidade Federal de Uberlândia, Uberlândia, 2025. Disponível em: https://repositorio.ufu.br/handle/123456789/47605. Acesso em: 12 nov. 2026.</p>
+    <p>SANTOS-LOZANO, A. et al. Influence of sex and level on marathon pacing strategy: insights from the New York City race. <b>International Journal of Sports Medicine</b>, v. 35, n. 11, p. 933–938, 2014. DOI: https://doi.org/10.1055/s-0034-1367048.</p>
+    <p>WORLD ATHLETICS. <b>The XXXIII Olympic Games: marathon women: final results</b>. Paris, 11 ago. 2024. Disponível em: https://worldathletics.org/competitions/olympic-games/the-xxxiii-olympic-games-7153115/results/women/marathon/final/result. Acesso em: 05 ago. 2026.</p>
+  </div>
+</section>
+
+<!-- ============ 19 · OBRIGADO ============ -->
+<section class="slide s-end" data-section="Chegada" data-title="Obrigado!">
+  <div class="end-inner">
+    <img class="end-logo" src="assets/uftm-logo.png" alt="UFTM">
+    <h2 class="end-title">Obrigado!</h2>
+    <p class="end-name">Pedro Moreira Nascimento</p>
+    <p class="end-mail"><span class="todo">e-mail@exemplo.com</span></p>
+    <div class="end-finish"></div>
+  </div>
+</section>
+
+
+<div id="course" class="no-print"><svg id="course-svg" viewBox="0 0 1920 96"></svg></div>
+<div id="tip"></div>
+</div>
+
+<div id="overview" class="no-print">
+  <h2>Percurso da apresentação</h2>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
