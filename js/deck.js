@@ -30,7 +30,7 @@
     const labels = [];
     // marca o fim de uma etapa; o pequeno respiro evita que ações da etapa seguinte disparem junto
     const step = () => { const l = "s" + labels.length; tl.addLabel(l); labels.push(l); tl.to({}, { duration: .05 }); };
-    (TCC.FX[i] || ((e, t, s) => s()))(el, tl, step);
+    (TCC.FX[el.dataset.fx] || ((e, t, s) => s()))(el, tl, step);
     if (!labels.length) step();
     return { el, tl, labels };
   });
@@ -49,8 +49,7 @@
       d.tl.seek(0, true); d.tl.seek(d.labels[d.labels.length - 1], false);
       stepIdx = d.labels.length - 1;
     } else {
-      if (i === 3 && TCC.resetCV) TCC.resetCV();
-      if (i === 12 && TCC.resetSeg) TCC.resetSeg();
+      if (slides[i].dataset.fx === "seg" && TCC.resetSeg) TCC.resetSeg();
       d.tl.seek(0, true);
       stepIdx = 0;
       playTo(d, d.labels[0]);
@@ -80,7 +79,6 @@
     if (playing) { playing.kill(); playing = null; }
     if (stepIdx > 0) {
       stepIdx--;
-      if (cur === 3 && TCC.resetCV) TCC.resetCV();
       d.tl.seek(0, true); d.tl.seek(d.labels[stepIdx], false);
       updateCourse(); broadcast();
     } else if (cur > 0) show(cur - 1, true);
@@ -161,7 +159,7 @@
       type: "state", i: cur, n: N, step: stepIdx + 1, steps: d.labels.length,
       section: slides[cur].dataset.section, title: slides[cur].dataset.title,
       next: cur < N - 1 ? slides[cur + 1].dataset.title : "—",
-      notes: (TCC.notes && TCC.notes[cur]) || ""
+      notes: (TCC.notes && TCC.notes[slides[cur].dataset.fx]) || ""
     });
   }
   if (ch) ch.onmessage = e => {

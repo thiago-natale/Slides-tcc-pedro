@@ -73,10 +73,10 @@
     return g;
   }
 
-  const FX = [];
+  const FX = {};
 
   /* ---------- 01 · CAPA ---------- */
-  FX[0] = (el, tl, step) => {
+  FX.cover = (el, tl, step) => {
     const svg = el.querySelector("#cover-chart");
     const box = { l: 40, r: 720, t: 120, b: 640 };
     const X = lin(0, 8, box.l, box.r), Y = lin(90, 108, box.b, box.t);
@@ -101,7 +101,7 @@
   };
 
   /* ---------- 02 · TIMELINE ---------- */
-  FX[1] = (el, tl, step) => {
+  FX.timeline = (el, tl, step) => {
     header(el, tl); step();
     const items = el.querySelectorAll(".tl-item"), bar = el.querySelector(".tl-line i");
     items.forEach((it, i) => {
@@ -114,7 +114,7 @@
   };
 
   /* ---------- 03 · PACING ---------- */
-  FX[2] = (el, tl, step) => {
+  FX.pacing = (el, tl, step) => {
     header(el, tl);
     tl.from(el.querySelector(".p-lead"), { autoAlpha: 0, y: 14, duration: .5 }, .3);
     step();
@@ -134,71 +134,24 @@
     tl.from(el.querySelector(".pacing-axis"), { autoAlpha: 0, duration: .4 }, "<");
   };
 
-  /* ---------- 04 · CV (demonstração com dados reais) ---------- */
-  FX[3] = (el, tl, step) => {
-    const who = { a: byName("GARDADI"), b: byName("JULIEN") };
-    const svg = el.querySelector("#cv-chart");
-    const box = { l: 110, r: 980, t: 60, b: 490 };
-    const X = lin(0, 8, box.l + 40, box.r - 40), Y = lin(170, 300, box.b, box.t);
-    segAxes(svg, X, Y, [180, 200, 220, 240, 260, 280, 300], v => mmss(v), box, "Segmento da prova (km)", "Pace (min:s por km)");
-    const band = S("rect", { x: box.l, width: box.r - box.l, fill: "rgba(140,198,63,.20)" }, svg);
-    const meanL = S("line", { x1: box.l, x2: box.r, stroke: "var(--ink)", "stroke-width": 3 }, svg);
-    // legenda fixa acima do gráfico
-    S("line", { x1: box.l, x2: box.l + 34, y1: 16, y2: 16, stroke: "var(--ink)", "stroke-width": 3 }, svg);
-    const meanT = S("text", { x: box.l + 44, y: 23, style: "font-size:21px;font-weight:600;fill:var(--ink)" }, svg);
-    S("rect", { x: box.l + 300, y: 4, width: 34, height: 24, fill: "rgba(140,198,63,.35)" }, svg);
-    const bandT = S("text", { x: box.l + 344, y: 23, style: "font-size:21px;fill:var(--green);font-weight:600" }, svg);
-    const stems = [], dots = [], order = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    for (let i = 0; i < 9; i++) {
-      stems.push(S("line", { stroke: "var(--ink-2)", "stroke-width": 3 }, svg));
-      dots.push(S("circle", { r: 13, fill: "var(--g1)", stroke: "var(--paper)", "stroke-width": 3 }, svg));
-    }
-    const num = el.querySelector("#cv-num"), state = { who: "a" };
-
-    function render(key, dur, posOrder) {
-      if (TCC.printing) dur = 0;
-      const a = who[key], m = mean(a.pace), s = sd(a.pace), col = a.g === 1 ? GHEX[1] : GHEX[4];
-      const o = posOrder || order;
-      const opts = { duration: dur, ease: "power2.inOut", overwrite: "auto" };
-      gsap.to(band, { attr: { y: Y(m + s), height: Y(m - s) - Y(m + s) }, ...opts });
-      gsap.to(meanL, { attr: { y1: Y(m), y2: Y(m) }, ...opts });
-      meanT.textContent = "Média da atleta: " + mmss(m) + "/km";
-      bandT.textContent = "± 1 desvio-padrão (" + Math.round(s) + " s)";
-      a.pace.forEach((p, i) => {
-        const x = X(o[i]);
-        gsap.to(stems[i], { attr: { x1: x, x2: x, y1: Y(m), y2: Y(p) }, ...opts });
-        gsap.to(dots[i], { attr: { cx: x, cy: Y(p) }, fill: col, ...opts });
-      });
-      const target = { v: parseFloat(num.textContent.replace(",", ".")) || 0 };
-      gsap.to(target, { v: a.cv, duration: dur, ease: "power2.out", onUpdate: () => num.textContent = fmt(target.v) });
-      el.querySelectorAll("#cv-toggle button").forEach(b => b.classList.toggle("on", b.dataset.who === key));
-      state.who = key;
-    }
-    function shuffle() {
-      if (TCC.printing) return;
-      const o = order.slice();
-      for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
-      render(state.who, .9, o);
-      gsap.fromTo(el.querySelector(".cv-readout"), { boxShadow: "0 0 0 0 rgba(29,122,53,.6)" }, { boxShadow: "0 0 0 14px rgba(29,122,53,0)", duration: .9 });
-    }
-    el.querySelectorAll("#cv-toggle button").forEach(b => b.onclick = () => render(b.dataset.who, .8));
-    el.querySelector("#cv-shuffle").onclick = shuffle;
-
+  /* ---------- 04 · CV (fórmula + comparação) ---------- */
+  FX.cv = (el, tl, step) => {
     header(el, tl);
-    tl.from([svg, el.querySelector(".cv-controls")], { autoAlpha: 0, duration: .5 }, .3)
-      .call(() => render("a", .9), null, .4)
-      .from(el.querySelector(".cv-readout"), { autoAlpha: 0, x: 30, duration: .5 }, .5)
-      .from(el.querySelectorAll(".cv-bullets li:not(.cv-limit)"), { autoAlpha: 0, y: 14, stagger: .15, duration: .4 }, .8);
+    tl.from(el.querySelector(".f-cv"), { autoAlpha: 0, scale: .7, duration: .5, ease: "back.out(2)" }, .3)
+      .from(el.querySelectorAll(".formula .f-op"), { autoAlpha: 0, duration: .3, stagger: .1 }, .5)
+      .from(el.querySelector(".f-bar"), { scaleX: 0, duration: .5, ease: "power2.inOut" }, .55)
+      .from(el.querySelectorAll(".f-term"), { autoAlpha: 0, y: 14, stagger: .2, duration: .45 }, .7)
+      .from(el.querySelectorAll(".f-cap"), { autoAlpha: 0, y: 8, stagger: .2, duration: .4 }, 1.1)
+      .from(el.querySelector(".f-cite"), { autoAlpha: 0, duration: .4 }, 1.3);
     step();
-    tl.call(() => render("b", .9)).to({}, { duration: 1 });
+    tl.from(el.querySelectorAll(".vs-card"), { autoAlpha: 0, y: 24, stagger: .2, duration: .5 })
+      .from(el.querySelector(".vs-x"), { autoAlpha: 0, scale: .4, duration: .4, ease: "back.out(2)" }, "<.15")
+      .from(el.querySelector(".vs-read"), { autoAlpha: 0, y: 12, duration: .4 }, "+=.1");
     step();
-    tl.call(shuffle).from(el.querySelector(".cv-limit"), { autoAlpha: 0, y: 14, duration: .4 }, "<.4");
-    step();
-    TCC.resetCV = () => render("a", 0);
   };
 
   /* ---------- 05 · JUSTIFICATIVA ---------- */
-  FX[4] = (el, tl, step) => {
+  FX.just = (el, tl, step) => {
     header(el, tl); step();
     el.querySelectorAll(".just-card").forEach(c => {
       tl.from(c, { autoAlpha: 0, y: 30, duration: .5 });
@@ -216,7 +169,7 @@
   };
 
   /* ---------- 06 · OBJETIVOS ---------- */
-  FX[5] = (el, tl, step) => {
+  FX.obj = (el, tl, step) => {
     header(el, tl);
     tl.from(el.querySelector(".obj-general"), { autoAlpha: 0, x: -30, duration: .6 }, .3);
     step();
@@ -226,7 +179,7 @@
   };
 
   /* ---------- 07 · AMOSTRA (80 pontos → 4 grupos) ---------- */
-  FX[6] = (el, tl, step) => {
+  FX.sample = (el, tl, step) => {
     const svg = el.querySelector("#sample-dots");
     const rowY = [60, 170, 280, 390], x0 = 210, dx = 39.5;
     const dots = A.map((a, i) => {
@@ -255,7 +208,7 @@
   };
 
   /* ---------- 08 · PIPELINE (Sifan Hassan) ---------- */
-  FX[7] = (el, tl, step) => {
+  FX.pipe = (el, tl, step) => {
     const a = byName("HASSAN"), pipe = el.querySelector("#pipe");
     const cum = a.splits.map(toSec).concat(toSec(a.time));
     const seg = cum.map((c, i) => i ? c - cum[i - 1] : c);
@@ -290,7 +243,7 @@
   };
 
   /* ---------- 09 · ESTATÍSTICA ---------- */
-  FX[8] = (el, tl, step) => {
+  FX.stats = (el, tl, step) => {
     header(el, tl); step();
     const kids = el.querySelectorAll(".flow > *");
     kids.forEach((k, i) => {
@@ -302,7 +255,7 @@
   };
 
   /* ---------- 10 · TABELA 1 ---------- */
-  FX[9] = (el, tl, step) => {
+  FX.table = (el, tl, step) => {
     const tb = el.querySelector("#t1 tbody");
     tb.innerHTML = TCC.groups.map(g => `<tr>
       <td><span class="chip bg-g${g.id}"></span>${g.label}<small>(${g.range})</small></td>
@@ -320,7 +273,7 @@
   };
 
   /* ---------- 11 · COMPARAÇÃO ---------- */
-  FX[10] = (el, tl, step) => {
+  FX.cmp = (el, tl, step) => {
     const svg = el.querySelector("#cmp-bars");
     const box = { l: 110, r: 980, t: 30, b: 520 };
     const Y = lin(0, 14, box.b, box.t), bw = 130;
@@ -372,7 +325,7 @@
   };
 
   /* ---------- 12 · BOXPLOT com as 80 atletas ---------- */
-  FX[11] = (el, tl, step) => {
+  FX.box = (el, tl, step) => {
     const svg = el.querySelector("#box-chart");
     const box = { l: 110, r: 1040, t: 20, b: 540 };
     const YMAX = 16, Y0 = lin(0, YMAX, box.b, box.t + 40), X = g => box.l + (box.r - box.l) * (g - .5) / 4, bw = 150;
@@ -435,7 +388,7 @@
   };
 
   /* ---------- 13 · PACE POR SEGMENTO ---------- */
-  FX[12] = (el, tl, step) => {
+  FX.seg = (el, tl, step) => {
     const svg = el.querySelector("#seg-chart");
     const box = { l: 110, r: 1040, t: 20, b: 480 };
     const X = lin(0, 8, box.l + 30, box.r - 30), Y = lin(90, 108, box.b, box.t);
@@ -489,58 +442,57 @@
     step();
   };
 
-  /* ---------- 14 · DISCUSSÃO 1 (grupo da frente) ---------- */
-  FX[13] = (el, tl, step) => {
-    const svg = el.querySelector("#pack-chart");
-    const box = { l: 90, r: 840, t: 20, b: 400 };
-    const X = lin(0, 8, box.l + 20, box.r - 20), Y = lin(88, 112, box.b, box.t);
-    segAxes(svg, X, Y, [88, 94, 100, 106, 112], v => v + "%", box, null, null);
-    S("line", { x1: box.l, x2: box.r, y1: Y(100), y2: Y(100), stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "7 7" }, svg);
-    const top5 = A.filter(a => a.pos <= 5);
-    const shades = ["#1C3B57", "#2F5D84", "#4677A3", "#5F8FBB", "#86AACB"];
-    const lines = top5.map((a, i) => S("path", { d: pathOf(a.rel.map((v, s) => [X(s), Y(v)])), fill: "none", stroke: shades[i], "stroke-width": 4, "stroke-linejoin": "round", opacity: .9 }, svg));
-    const names = S("text", { x: box.l + 10, y: box.t + 26, style: "font-size:19px;fill:var(--ink-3)" }, svg);
-    names.textContent = "Hassan · Assefa · Obiri · Lokedi · Shankule";
+  /* ---------- DISCUSSÃO 1 · achado principal ---------- */
+  FX.disc1 = (el, tl, step) => {
     header(el, tl);
-    tl.from(el.querySelector(".disc-main"), { autoAlpha: 0, x: -30, duration: .6 }, .3);
+    tl.from(el.querySelector(".d-claim"), { autoAlpha: 0, y: 20, duration: .6 }, .3);
     step();
-    tl.from(el.querySelector(".d-lit"), { autoAlpha: 0, y: 14, duration: .4 });
+    tl.from(el.querySelectorAll(".d-num"), { autoAlpha: 0, y: 24, stagger: .25, duration: .5 })
+      .from(el.querySelector(".d-lt"), { autoAlpha: 0, scale: .4, duration: .4, ease: "back.out(2)" }, "<.15");
     step();
-    tl.from(el.querySelector(".d-tat"), { autoAlpha: 0, y: 14, duration: .4 })
-      .from(el.querySelector(".pack-wrap"), { autoAlpha: 0, duration: .4 }, "<")
-      .fromTo(lines, { drawSVG: "0%" }, { drawSVG: "100%", duration: 1.4, stagger: .12, ease: "power1.inOut" }, "<.2")
-      .from(names, { autoAlpha: 0, duration: .4 }, "<.4");
+    tl.from(el.querySelector(".d-answer"), { autoAlpha: 0, y: 24, duration: .5 })
+      .from(el.querySelector(".d-yes"), { autoAlpha: 0, scale: .5, duration: .45, ease: "back.out(2.5)" }, "+=.15");
     step();
   };
 
-  /* ---------- 15 · DISCUSSÃO 2 ---------- */
-  FX[14] = (el, tl, step) => {
+  /* ---------- DISCUSSÃO 2 · literatura ---------- */
+  FX.disc2 = (el, tl, step) => {
     header(el, tl); step();
-    el.querySelectorAll(".d2").forEach(c => { tl.from(c, { autoAlpha: 0, y: 26, duration: .5 }); step(); });
+    el.querySelectorAll(".lit").forEach(c => { tl.from(c, { autoAlpha: 0, y: 26, duration: .5 }); step(); });
+    tl.from(el.querySelector(".lit-note"), { autoAlpha: 0, y: 16, duration: .5 });
+    step();
+  };
+
+  /* ---------- DISCUSSÃO 3 · cuidados ---------- */
+  FX.disc3 = (el, tl, step) => {
+    header(el, tl); step();
+    el.querySelectorAll(".care").forEach(c => { tl.from(c, { autoAlpha: 0, y: 26, duration: .5 }); step(); });
+    tl.from(el.querySelector(".care-close"), { autoAlpha: 0, y: 16, duration: .5 });
+    step();
   };
 
   /* ---------- 16 · LIMITAÇÕES ---------- */
-  FX[15] = (el, tl, step) => {
+  FX.lim = (el, tl, step) => {
     header(el, tl);
     tl.from(el.querySelectorAll(".lim"), { autoAlpha: 0, y: 26, stagger: .12, duration: .45 }, .3);
     step();
   };
 
   /* ---------- 17 · CONCLUSÃO ---------- */
-  FX[16] = (el, tl, step) => {
+  FX.concl = (el, tl, step) => {
     header(el, tl); step();
     el.querySelectorAll(".concl").forEach(c => { tl.from(c, { autoAlpha: 0, x: -30, duration: .5 }); step(); });
   };
 
   /* ---------- 18 · REFERÊNCIAS ---------- */
-  FX[17] = (el, tl, step) => {
+  FX.refs = (el, tl, step) => {
     header(el, tl);
     tl.from(el.querySelectorAll(".refs p"), { autoAlpha: 0, stagger: .03, duration: .3 }, .3);
     step();
   };
 
   /* ---------- 19 · OBRIGADO ---------- */
-  FX[18] = (el, tl, step) => {
+  FX.end = (el, tl, step) => {
     tl.from(el.querySelector(".end-finish"), { scaleX: 0, transformOrigin: "left", duration: .9, ease: "power3.out" }, 0)
       .from(el.querySelector(".end-logo"), { autoAlpha: 0, y: -16, duration: .5 }, .2)
       .from(el.querySelector(".end-title"), { autoAlpha: 0, y: 40, duration: .7 }, .35)

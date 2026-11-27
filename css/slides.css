@@ -198,3 +198,62 @@
 .end-finish span { position: absolute; right: 120px; bottom: 50px; font-family: var(--font-head); font-weight: 700; font-size: 30px; letter-spacing: .14em; color: var(--lime); }
 
 .body.vcenter { display: flex; flex-direction: column; justify-content: center; padding-bottom: 40px; }
+
+/* ===================== CV · fórmula ===================== */
+.formula { display: flex; align-items: center; justify-content: center; gap: 44px; }
+.f-sym { font-family: var(--font-head); font-weight: 800; font-size: 150px; line-height: 1; color: var(--green); }
+.f-op { font-family: var(--font-head); font-weight: 700; font-size: 84px; color: var(--ink); white-space: nowrap; }
+.f-frac { display: flex; flex-direction: column; align-items: center; min-width: 760px; }
+.f-part { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.f-term { font-family: var(--font-head); font-weight: 700; font-size: 56px; text-transform: uppercase; line-height: 1; }
+.f-cap { font-size: 24px; color: var(--ink-3); }
+.f-top { padding-bottom: 20px; }
+.f-bot { padding-top: 20px; }
+.f-bar { width: 100%; height: 6px; background: var(--ink); border-radius: 3px; }
+.f-cite { text-align: center; margin-top: 18px; font-size: 24px; }
+.vs { display: flex; align-items: stretch; justify-content: center; gap: 36px; margin-top: 56px; }
+.vs-card { width: 620px; background: var(--card); border: 1.5px solid var(--rule); border-radius: 6px; padding: 28px 36px; }
+.vs-card p { font-size: 32px; line-height: 1.35; margin-top: 10px; color: var(--ink-2); }
+.vs-cv { border-color: var(--green); border-width: 3px; }
+.vs-cv .label { color: var(--green); }
+.vs-x { font-family: var(--font-head); font-weight: 800; font-size: 80px; color: var(--ink-3); align-self: center; }
+.vs-read { text-align: center; margin-top: 34px; font-size: 32px; color: var(--ink-2); }
+
+/* ===================== DISCUSSÃO 1 ===================== */
+.d-claim { font-size: 48px; line-height: 1.28; max-width: 1500px; font-weight: 500; }
+.d-claim b { color: var(--green); }
+.d-nums { display: flex; align-items: center; gap: 50px; margin-top: 50px; }
+.d-num { background: var(--card); border: 1.5px solid var(--rule); border-radius: 6px; padding: 26px 40px; min-width: 520px; }
+.d-g { font-family: var(--font-head); font-weight: 800; font-size: 38px; }
+.d-v { font-family: var(--font-head); font-weight: 800; font-size: 104px; line-height: 1; margin: 6px 0; color: var(--green); }
+.d-v small { font-size: 56px; margin-left: 4px; }
+.d-v.d-hi { color: var(--g4); }
+.d-v i { font-style: normal; font-size: 56px; color: var(--ink-3); }
+.d-s { font-size: 24px; color: var(--ink-3); }
+.d-lt { font-family: var(--font-head); font-weight: 800; font-size: 110px; color: var(--ink-3); }
+.d-answer { margin-top: 46px; }
+.d-answer p { flex: 1; }
+.d-q { font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #A9B0BA; }
+.d-yes { font-family: var(--font-head); font-weight: 800; font-size: 90px; color: var(--lime); line-height: 1; padding-left: 20px; }
+
+/* ===================== DISCUSSÃO 2 ===================== */
+.lit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.lit { padding: 36px 38px; border-top: 6px solid var(--green); }
+.lit-who { font-family: var(--font-head); font-weight: 800; font-size: 44px; text-transform: uppercase; line-height: 1; }
+.lit-who span { color: var(--green); }
+.lit-where { font-family: var(--font-head); font-weight: 600; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-top: 12px; }
+.lit p { font-size: 31px; line-height: 1.38; color: var(--ink-2); margin-top: 20px; }
+.lit-note { margin-top: 44px; background: var(--ink); color: #D5DAE1; border-radius: 6px; padding: 28px 40px; font-size: 28px; line-height: 1.42; }
+.lit-note b { color: var(--lime); }
+
+/* ===================== DISCUSSÃO 3 ===================== */
+.care-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.care { padding: 34px 36px; display: flex; flex-direction: column; gap: 12px; }
+.care-n { font-family: var(--font-head); font-weight: 800; font-size: 60px; color: var(--lime); line-height: 1; }
+.care h3 { font-family: var(--font-head); font-weight: 700; font-size: 38px; text-transform: uppercase; }
+.care p { font-size: 28px; line-height: 1.4; color: var(--ink-2); }
+.care .cite { margin-top: auto; white-space: normal; font-size: 21px; }
+.care-close { margin-top: 44px; font-size: 34px; line-height: 1.38; border-left: 8px solid var(--green); padding-left: 32px; }
+
+/* e-mails no final */
+.end-mail { text-align: center; line-height: 1.5; }

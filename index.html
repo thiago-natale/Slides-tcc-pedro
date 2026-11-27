@@ -15,7 +15,7 @@
 <div id="stage">
 
 <!-- ============ 01 · CAPA ============ -->
-<section class="slide s-cover" data-section="Largada" data-title="Capa">
+<section class="slide s-cover" data-fx="cover" data-section="Largada" data-title="Capa">
   <div class="cover-left">
     <img class="cover-logo" src="assets/uftm-logo.png" alt="Universidade Federal do Triângulo Mineiro">
     <div class="cover-meta-top">Bacharelado em Educação Física<br>Trabalho de Conclusão de Curso</div>
@@ -31,7 +31,7 @@
 </section>
 
 <!-- ============ 02 · INTRODUÇÃO · origem ============ -->
-<section class="slide" data-section="Introdução" data-title="Da batalha à maratona olímpica feminina">
+<section class="slide" data-fx="timeline" data-section="Introdução" data-title="Da batalha à maratona olímpica feminina">
   <div class="kicker">Introdução</div>
   <h2 class="title">Da batalha à maratona olímpica feminina</h2>
   <div class="body">
@@ -62,7 +62,7 @@
 </section>
 
 <!-- ============ 03 · INTRODUÇÃO · pacing ============ -->
-<section class="slide" data-section="Introdução" data-title="Pacing: como o ritmo é distribuído">
+<section class="slide" data-fx="pacing" data-section="Introdução" data-title="Pacing: como o ritmo é distribuído">
   <div class="kicker">Introdução</div>
   <h2 class="title">Pacing: como o ritmo é distribuído</h2>
   <div class="body">
@@ -78,39 +78,32 @@
 </section>
 
 <!-- ============ 04 · INTRODUÇÃO · CV ============ -->
-<section class="slide" data-section="Introdução" data-title="Como medir a variabilidade: o CV">
+<section class="slide" data-fx="cv" data-section="Introdução" data-title="Como medir a variabilidade: o CV">
   <div class="kicker">Introdução</div>
   <h2 class="title">Como medir a variabilidade: o CV</h2>
-  <div class="body">
-    <div class="cols c-7-5">
-      <div class="cv-chart-wrap">
-        <div class="cv-controls">
-          <div class="toggle" id="cv-toggle">
-            <button data-who="a" class="on">Gardadi · 10ª</button>
-            <button data-who="b">Julien · 74ª</button>
-          </div>
-          <button class="btn" id="cv-shuffle">Embaralhar os trechos</button>
-        </div>
-        <svg id="cv-chart" viewBox="0 0 1000 560"></svg>
+  <div class="body vcenter">
+    <div class="formula">
+      <div class="f-part f-cv"><span class="f-sym">CV</span></div>
+      <div class="f-op">=</div>
+      <div class="f-frac">
+        <div class="f-part f-top"><span class="f-term">desvio-padrão dos ritmos parciais</span><span class="f-cap">o quanto os trechos se afastam da média</span></div>
+        <div class="f-bar"></div>
+        <div class="f-part f-bot"><span class="f-term">ritmo médio da atleta</span><span class="f-cap">a média da própria atleta</span></div>
       </div>
-      <div class="stack center-v cv-side">
-        <div class="cv-readout card">
-          <div class="label">Coeficiente de variação</div>
-          <div class="cv-value bignum"><span id="cv-num">2,8</span><small>%</small></div>
-          <div class="cv-formula mono">CV = DP ÷ média × 100</div>
-        </div>
-        <ul class="bullets cv-bullets">
-          <li>Relaciona a dispersão dos ritmos parciais à <b>média individual</b>. <span class="cite">(CUK et al., 2024)</span></li>
-          <li>Mostra <b>o quanto</b> o ritmo oscila entre os segmentos.</li>
-          <li class="cv-limit">Não indica <b>quando</b> ocorreram as acelerações e desacelerações.</li>
-        </ul>
-      </div>
+      <div class="f-op">× 100</div>
     </div>
+    <p class="f-cite cite">(CUK et al., 2024)</p>
+    <div class="vs">
+      <div class="vs-card"><div class="label">Tempo final</div><p><b>Quanto tempo</b> a atleta levou para completar a prova.</p></div>
+      <div class="vs-x">≠</div>
+      <div class="vs-card vs-cv"><div class="label">CV</div><p><b>O quanto o ritmo variou</b> entre os trechos.</p></div>
+    </div>
+    <p class="vs-read">Quanto <b>menor o CV</b>, mais <b>regular</b> o ritmo.</p>
   </div>
 </section>
 
 <!-- ============ 05 · JUSTIFICATIVA ============ -->
-<section class="slide" data-section="Justificativa" data-title="Por que estudar esta prova?">
+<section class="slide" data-fx="just" data-section="Justificativa" data-title="Por que estudar esta prova?">
   <div class="kicker">Justificativa</div>
   <h2 class="title">Por que estudar esta prova?</h2>
   <div class="body">
@@ -145,7 +138,7 @@
 </section>
 
 <!-- ============ 06 · OBJETIVOS ============ -->
-<section class="slide" data-section="Objetivos" data-title="Objetivos">
+<section class="slide" data-fx="obj" data-section="Objetivos" data-title="Objetivos">
   <div class="kicker">Objetivos</div>
   <h2 class="title">Objetivos</h2>
   <div class="body vcenter">
@@ -168,7 +161,7 @@
 </section>
 
 <!-- ============ 07 · MÉTODOS · amostra ============ -->
-<section class="slide" data-section="Métodos" data-title="Delineamento e participantes">
+<section class="slide" data-fx="sample" data-section="Métodos" data-title="Delineamento e participantes">
   <div class="kicker">Métodos</div>
   <h2 class="title">Delineamento e participantes</h2>
   <div class="body">
@@ -188,7 +181,7 @@
 </section>
 
 <!-- ============ 08 · MÉTODOS · pace e CV ============ -->
-<section class="slide" data-section="Métodos" data-title="Do tempo de passagem ao CV">
+<section class="slide" data-fx="pipe" data-section="Métodos" data-title="Do tempo de passagem ao CV">
   <div class="kicker">Métodos</div>
   <h2 class="title">Do tempo de passagem ao CV</h2>
   <div class="body">
@@ -208,7 +201,7 @@
 </section>
 
 <!-- ============ 09 · MÉTODOS · estatística ============ -->
-<section class="slide" data-section="Métodos" data-title="Análise estatística">
+<section class="slide" data-fx="stats" data-section="Métodos" data-title="Análise estatística">
   <div class="kicker">Métodos</div>
   <h2 class="title">Análise estatística</h2>
   <div class="body vcenter">
@@ -229,7 +222,7 @@
 </section>
 
 <!-- ============ 10 · RESULTADOS · tabela ============ -->
-<section class="slide" data-section="Resultados" data-title="Desempenho e CV por grupo">
+<section class="slide" data-fx="table" data-section="Resultados" data-title="Desempenho e CV por grupo">
   <div class="kicker">Resultados</div>
   <h2 class="title">Desempenho e CV por grupo</h2>
   <div class="body">
@@ -246,7 +239,7 @@
 </section>
 
 <!-- ============ 11 · RESULTADOS · comparação ============ -->
-<section class="slide" data-section="Resultados" data-title="Comparação entre os grupos">
+<section class="slide" data-fx="cmp" data-section="Resultados" data-title="Comparação entre os grupos">
   <div class="kicker">Resultados</div>
   <h2 class="title">Comparação entre os grupos</h2>
   <div class="body">
@@ -269,7 +262,7 @@
 </section>
 
 <!-- ============ 12 · RESULTADOS · distribuição ============ -->
-<section class="slide" data-section="Resultados" data-title="Distribuição do CV — as 80 atletas">
+<section class="slide" data-fx="box" data-section="Resultados" data-title="Distribuição do CV — as 80 atletas">
   <div class="kicker">Resultados</div>
   <h2 class="title">Distribuição do CV — as 80 atletas</h2>
   <div class="body">
@@ -288,7 +281,7 @@
 </section>
 
 <!-- ============ 13 · RESULTADOS · segmentos ============ -->
-<section class="slide" data-section="Resultados" data-title="O ritmo ao longo do percurso">
+<section class="slide" data-fx="seg" data-section="Resultados" data-title="O ritmo ao longo do percurso">
   <div class="kicker">Resultados</div>
   <h2 class="title">O ritmo ao longo do percurso</h2>
   <div class="body">
@@ -309,63 +302,53 @@
   </div>
 </section>
 
-<!-- ============ 14 · DISCUSSÃO 1 ============ -->
-<section class="slide" data-section="Discussão" data-title="Ritmo estável, melhor classificação">
+<!-- ============ DISCUSSÃO (3 slides) ============ -->
+<section class="slide" data-fx="disc1" data-section="Discussão" data-title="Achado principal">
   <div class="kicker">Discussão</div>
-  <h2 class="title">Ritmo estável, melhor classificação</h2>
-  <div class="body">
-    <div class="cols c-2">
-      <div class="stack">
-        <div class="disc-main card">
-          <div class="label">Achado principal</div>
-          <p><b class="g1">G1</b> e <b class="g2">G2</b> tiveram CV de cerca de <b>4%</b>, menor que <b class="g3">G3</b> e <b class="g4">G4</b>.</p>
-        </div>
-        <ul class="bullets">
-          <li class="d-lit"><b>Concorda com a literatura:</b> ritmo mais estável nos mais rápidos. <span class="cite">(SANTOS-LOZANO et al., 2014; RISTANOVIĆ et al., 2023)</span></li>
-          <li class="d-tat"><b>A tática importa:</b> em provas de elite há formação de grupos, perda de contato e decisões táticas. O ritmo não é só fisiologia. <span class="cite">(RENFREE; ST CLAIR GIBSON, 2013; HANLEY, 2016)</span></li>
-        </ul>
-      </div>
-      <div class="pack-wrap">
-        <div class="label">Nos dados: as 5 primeiras colocadas</div>
-        <svg id="pack-chart" viewBox="0 0 860 500"></svg>
-        <p class="note">Pace relativo à média individual. Os perfis praticamente se sobrepõem: as cinco correram juntas, em grupo, até os 40 km.</p>
-      </div>
+  <h2 class="title">Achado principal</h2>
+  <div class="body vcenter">
+    <p class="d-claim">As atletas mais bem classificadas apresentaram <b>menor variabilidade do pace</b> entre os segmentos da prova.</p>
+    <div class="d-nums">
+      <div class="d-num"><div class="d-g"><span class="g1">G1</span> e <span class="g2">G2</span></div><div class="d-v">≈ 4<small>%</small></div><div class="d-s">CV médio de 4,1% e 3,9%</div></div>
+      <div class="d-lt">&lt;</div>
+      <div class="d-num"><div class="d-g"><span class="g3">G3</span> e <span class="g4">G4</span></div><div class="d-v d-hi">5,1 <i>e</i> 7,9<small>%</small></div><div class="d-s">CV médio mais alto</div></div>
+    </div>
+    <div class="question d-answer">
+      <div class="q-mark">?</div>
+      <p><span class="d-q">Pergunta norteadora:</span> existe diferença na oscilação relativa do ritmo conforme a classificação final?</p>
+      <div class="d-yes">Sim.</div>
     </div>
   </div>
 </section>
 
-<!-- ============ 15 · DISCUSSÃO 2 ============ -->
-<section class="slide" data-section="Discussão" data-title="Como interpretar o CV">
+<section class="slide" data-fx="disc2" data-section="Discussão" data-title="Diálogo com a literatura">
   <div class="kicker">Discussão</div>
-  <h2 class="title">Como interpretar o CV</h2>
+  <h2 class="title">Diálogo com a literatura</h2>
   <div class="body vcenter">
-    <div class="disc2-grid">
-      <div class="d2 card">
-        <div class="d2-n">01</div>
-        <h3>Paris masculino</h3>
-        <p>Santos (2025) encontrou a <b>mesma direção</b> dos resultados, mas não é possível comparar os números nem os sexos.</p>
-      </div>
-      <div class="d2 card">
-        <div class="d2-n">02</div>
-        <h3>Percurso</h3>
-        <p>Paris tem subidas e descidas <span class="cite">(SALIOU; MESTRALLET, 2024)</span>. <b>Oscilar mais não é necessariamente estratégia ruim</b>: pode ser adaptação ao terreno.</p>
-      </div>
-      <div class="d2 card">
-        <div class="d2-n">03</div>
-        <h3>O que o CV não diz</h3>
-        <p>O CV resume a oscilação, mas <b>não informa o sentido, o momento nem a causa</b> das mudanças.</p>
-      </div>
-      <div class="d2 card">
-        <div class="d2-n">04</div>
-        <h3>Pace × velocidade</h3>
-        <p>O CV do pace (s/km) e o CV da velocidade (km/h) <b>não são numericamente equivalentes</b>.</p>
-      </div>
+    <div class="lit-grid">
+      <div class="lit card"><div class="lit-who">Santos-Lozano et al. <span>(2014)</span></div><div class="lit-where">Maratona de Nova York</div><p>Menor CV da velocidade entre os <b>melhores corredores</b>.</p></div>
+      <div class="lit card"><div class="lit-who">Ristanović et al. <span>(2023)</span></div><div class="lit-where">Maratona e meia-maratona</div><p>Menores mudanças de velocidade nos grupos mais rápidos, <b>inclusive entre mulheres</b>.</p></div>
+      <div class="lit card"><div class="lit-who">Santos <span>(2025)</span></div><div class="lit-where">Paris 2024 · masculino</div><p>Menor CV entre os <b>melhores colocados</b>.</p></div>
     </div>
+    <div class="lit-note"><b>Aproximação temática, não comparação estatística direta.</b> As medidas não são idênticas às deste estudo: não comparamos valores nem diferenças entre os sexos.</div>
+  </div>
+</section>
+
+<section class="slide" data-fx="disc3" data-section="Discussão" data-title="Cuidados na interpretação">
+  <div class="kicker">Discussão</div>
+  <h2 class="title">Cuidados na interpretação</h2>
+  <div class="body vcenter">
+    <div class="care-grid">
+      <div class="care card"><div class="care-n">01</div><h3>Associação, não causa</h3><p>Os dados <b>não mostram</b> que reduzir a variabilidade produz melhor desempenho.</p></div>
+      <div class="care card"><div class="care-n">02</div><h3>Componente tático</h3><p>Formação de grupos e perda de contato influenciam o pacing: o ritmo <b>não depende só de atributos fisiológicos</b>.</p><span class="cite">(RENFREE; ST CLAIR GIBSON, 2013; HANLEY, 2016)</span></div>
+      <div class="care card"><div class="care-n">03</div><h3>Percurso</h3><p>Paris teve subidas e descidas importantes. Oscilar mais <b>não significa necessariamente estratégia inadequada</b>: ajustar o ritmo ao relevo pode ser apropriado.</p><span class="cite">(SALIOU; MESTRALLET, 2024)</span></div>
+    </div>
+    <p class="care-close">A menor variabilidade das melhores <b>não deve ser generalizada</b> como condição universal para qualquer terreno.</p>
   </div>
 </section>
 
 <!-- ============ 16 · LIMITAÇÕES ============ -->
-<section class="slide" data-section="Limitações" data-title="Limitações">
+<section class="slide" data-fx="lim" data-section="Limitações" data-title="Limitações">
   <div class="kicker">Limitações</div>
   <h2 class="title">Limitações</h2>
   <div class="body vcenter">
@@ -381,7 +364,7 @@
 </section>
 
 <!-- ============ 17 · CONCLUSÃO ============ -->
-<section class="slide s-concl" data-section="Conclusão" data-title="Conclusão">
+<section class="slide s-concl" data-fx="concl" data-section="Conclusão" data-title="Conclusão">
   <div class="kicker">Conclusão</div>
   <h2 class="title">Conclusão</h2>
   <div class="body vcenter">
@@ -395,7 +378,7 @@
 </section>
 
 <!-- ============ 18 · REFERÊNCIAS ============ -->
-<section class="slide" data-section="Referências" data-title="Referências">
+<section class="slide" data-fx="refs" data-section="Referências" data-title="Referências">
   <div class="kicker">Referências</div>
   <h2 class="title">Referências</h2>
   <div class="body refs">
@@ -415,12 +398,12 @@
 </section>
 
 <!-- ============ 19 · OBRIGADO ============ -->
-<section class="slide s-end" data-section="Chegada" data-title="Obrigado!">
+<section class="slide s-end" data-fx="end" data-section="Chegada" data-title="Obrigado!">
   <div class="end-inner">
     <img class="end-logo" src="assets/uftm-logo.png" alt="UFTM">
     <h2 class="end-title">Obrigado!</h2>
     <p class="end-name">Pedro Moreira Nascimento</p>
-    <p class="end-mail"><span class="todo">e-mail@exemplo.com</span></p>
+    <p class="end-mail">d202120602@uftm.edu.br<br>pedromoreira20002@gmail.com</p>
     <div class="end-finish"></div>
   </div>
 </section>
