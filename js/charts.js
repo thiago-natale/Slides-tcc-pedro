@@ -75,28 +75,29 @@
 
   const FX = {};
 
-  /* ---------- 01 · CAPA ---------- */
+  /* ---------- 01 · CAPA (corredora low poly) ---------- */
   FX.cover = (el, tl, step) => {
-    const svg = el.querySelector("#cover-chart");
-    const box = { l: 40, r: 720, t: 120, b: 640 };
-    const X = lin(0, 8, box.l, box.r), Y = lin(90, 108, box.b, box.t);
-    S("line", { x1: box.l, x2: box.r, y1: Y(100), y2: Y(100), stroke: "#8A8F98", "stroke-dasharray": "6 8", "stroke-width": 2 }, svg);
-    const ref = S("text", { x: box.l, y: box.t - 18 }, svg);
-    ref.textContent = "- - -  100% = média individual de cada atleta"; ref.setAttribute("style", "font-size:20px;fill:var(--ink-3)");
-    SEG.forEach((s, i) => { if (i % 2 === 0 || i === 8) { const t = S("text", { x: X(i), y: box.b + 44, "text-anchor": "middle" }, svg); t.textContent = i === 8 ? "42 km" : (i * 5) + " km"; t.setAttribute("style", "font-family:var(--font-mono);font-size:18px;fill:var(--ink-3)"); } });
-    const cap = S("text", { x: box.l, y: box.t - 50 }, svg);
-    cap.textContent = "PACE RELATIVO POR SEGMENTO · 4 GRUPOS";
-    cap.setAttribute("style", "font-family:var(--font-head);font-weight:600;font-size:22px;letter-spacing:.14em;fill:var(--ink-3)");
-    const lines = [4, 3, 2, 1].map(g => {
-      const pts = groupRel(g).map((v, i) => [X(i), Y(v)]);
-      return S("path", { d: pathOf(pts), fill: "none", stroke: GHEX[g], "stroke-width": g === 1 ? 7 : 5, "stroke-linejoin": "round", "stroke-linecap": "round", opacity: g === 1 ? 1 : .85 }, svg);
+    const g = el.querySelector("#cover-runner");
+    const runner = TCC.makeRunner(g, { cycle: 1.9 });
+    const HIP_Y = 560, X0 = 1000, X1 = 1480, SC = 1.25, pos = { x: X0 };
+    const place = () => g.setAttribute("transform", `translate(${pos.x.toFixed(1)},${HIP_Y}) scale(${SC})`);
+    place();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { runner.setPhase(.3); runner.hideFragments(true); }
+    // corre só enquanto a capa estiver na tela
+    addEventListener("tcc:slide", e => {
+      if (TCC.printing) { runner.pause(); runner.setPhase(.3); runner.hideFragments(true); return; }
+      runner.hideFragments(reduce);
+      (e.detail.fx === "cover" && !reduce) ? runner.play() : runner.pause();
     });
     tl.from(el.querySelector(".cover-logo"), { autoAlpha: 0, y: -20, duration: .6 }, 0)
       .from(el.querySelector(".cover-meta-top"), { autoAlpha: 0, duration: .6 }, .15)
       .from(el.querySelector(".cover-title"), { autoAlpha: 0, y: 30, duration: .8 }, .25)
       .from(el.querySelectorAll(".cover-people div"), { autoAlpha: 0, y: 16, stagger: .12, duration: .5 }, .6)
-      .from([cap, ref], { autoAlpha: 0, duration: .5 }, .5)
-      .fromTo(lines, { drawSVG: "0%" }, { drawSVG: "100%", duration: 2.2, stagger: .25, ease: "power2.inOut" }, .5);
+      .from(el.querySelector(".cv-outline"), { autoAlpha: 0, duration: .8 }, 0)
+      .from(g, { autoAlpha: 0, duration: .4 }, .3)
+      .fromTo(pos, { x: X0 }, { x: X1, duration: 2.4, ease: "power2.out", onUpdate: place }, .3)
+      .fromTo(el.querySelector(".cv-fill"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.8, ease: "power2.out" }, .4);
     step();
   };
 

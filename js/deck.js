@@ -56,6 +56,7 @@
     }
     updateCourse(true);
     broadcast();
+    dispatchEvent(new CustomEvent("tcc:slide", { detail: { i, fx: slides[i].dataset.fx } }));
     history.replaceState(null, "", "#" + (i + 1));
   }
 
@@ -205,7 +206,7 @@
   stage.addEventListener("click", e => { if (swiped) { e.stopImmediatePropagation(); swiped = false; } }, true);
 
   /* ---------- impressão / PDF: tudo no estado final ---------- */
-  addEventListener("beforeprint", () => { TCC.printing = true; decks.forEach(d => { d.tl.seek(0, true); d.tl.seek(d.labels[d.labels.length - 1], false); }); });
+  addEventListener("beforeprint", () => { TCC.printing = true; dispatchEvent(new CustomEvent("tcc:slide", { detail: { fx: "print" } })); decks.forEach(d => { d.tl.seek(0, true); d.tl.seek(d.labels[d.labels.length - 1], false); }); });
   addEventListener("afterprint", () => { TCC.printing = false; show(cur); });
 
   /* ---------- início ---------- */
