@@ -526,10 +526,27 @@
     el.querySelectorAll(".concl").forEach(c => { tl.from(c, { autoAlpha: 0, x: -30, duration: .5 }); step(); });
   };
 
-  /* ---------- 18 · REFERÊNCIAS ---------- */
+  /* ---------- REFERÊNCIAS (com ajuste automático da fonte) ---------- */
   FX.refs = (el, tl, step) => {
+    const body = el.querySelector(".refs");
+    function fit() {
+      let fs = 19.5;
+      body.style.setProperty("--ref-fs", fs + "px");
+      // reduz a fonte até as duas colunas caberem na área (qualquer tela / sistema)
+      while (fs > 14 && [...body.querySelectorAll(".ref-col")].some(c => c.scrollHeight > body.clientHeight + 1)) {
+        fs -= .5; body.style.setProperty("--ref-fs", fs + "px");
+      }
+    }
+    fit(); document.fonts.ready.then(fit); addEventListener("resize", fit);
     header(el, tl);
     tl.from(el.querySelectorAll(".refs p"), { autoAlpha: 0, stagger: .03, duration: .3 }, .3);
+    step();
+  };
+
+  /* ---------- FOTO DA TRAJETÓRIA ---------- */
+  FX.photo = (el, tl, step) => {
+    tl.from(el.querySelector(".kicker"), { autoAlpha: 0, x: -30, duration: .5 }, 0)
+      .from(el.querySelector(".photo-frame"), { autoAlpha: 0, y: 40, scale: .96, duration: .9, ease: "power3.out" }, .1);
     step();
   };
 

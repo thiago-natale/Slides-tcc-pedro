@@ -63,5 +63,6 @@ O percurso também importa. Paris 2024 teve subidas importantes e descidas, e is
 • Regularidade associada a melhor classificação — associação, não causalidade.
 • Altimetria e tática precisam entrar na interpretação.`,
   refs: `Referências usadas na apresentação.`,
+  photo: `Montagem com pessoas que fizeram parte da trajetória.`,
   end: `Agradecer e abrir para perguntas. Esc abre a grade para voltar a qualquer slide.`
 };
