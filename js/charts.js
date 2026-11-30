@@ -329,61 +329,102 @@
   FX.box = (el, tl, step) => {
     const svg = el.querySelector("#box-chart");
     const box = { l: 110, r: 1040, t: 20, b: 540 };
-    const YMAX = 16, Y0 = lin(0, YMAX, box.b, box.t + 40), X = g => box.l + (box.r - box.l) * (g - .5) / 4, bw = 150;
-    const Y = v => v > YMAX ? box.t : Y0(v);
+    const X = g => box.l + (box.r - box.l) * (g - .5) / 4, bw = 150;
+    // escala animável: começa em 0–16% (outlier acima da escala) e abre para 0–28%
+    // o setter redesenha sempre — inclusive quando o motor volta etapas (seek sem eventos)
+    let ready = false;
+    const sc = { _y: 16, get ymax() { return this._y; }, set ymax(v) { this._y = v; if (ready) render(); } };
+    const Y = v => v > sc.ymax ? box.t : lin(0, sc.ymax, box.b, box.t + 40)(v);
+    const tVal = () => (sc.ymax - 16) / 12;               // 0 → 1 durante a abertura
     const grid = S("g", { class: "grid" }, svg);
-    [0, 2, 4, 6, 8, 10, 12, 14, 16].forEach(v => {
-      S("line", { x1: box.l, x2: box.r, y1: Y(v), y2: Y(v) }, grid);
-      const t = S("text", { x: box.l - 14, y: Y(v) + 7, "text-anchor": "end", style: "font-size:21px;fill:var(--ink-2)" }, svg); t.textContent = v;
-    });
+    const ticks = [];
+    for (let v = 0; v <= 28; v += 2) {
+      ticks.push({ v, line: S("line", { x1: box.l, x2: box.r }, grid),
+        lab: Object.assign(S("text", { x: box.l - 14, "text-anchor": "end", style: "font-size:21px;fill:var(--ink-2)" }, svg), { textContent: v }) });
+    }
     const yt = S("text", { "text-anchor": "middle", class: "ax-title", transform: `translate(${box.l - 62},${(box.t + box.b) / 2}) rotate(-90)` }, svg); yt.textContent = "CV do pace (%)";
-    const boxes = [], pts = [];
+    const boxes = [], pts = [], geo = [];
     let outlier = null;
     [1, 2, 3, 4].forEach(g => {
       const grp = A.filter(a => a.g === g), cv = grp.map(a => a.cv).sort((a, b) => a - b);
       const q1 = quantile(cv, .25), q2 = quantile(cv, .5), q3 = quantile(cv, .75), iqr = q3 - q1;
       const lo = cv.find(v => v >= q1 - 1.5 * iqr), hi = [...cv].reverse().find(v => v <= q3 + 1.5 * iqr);
       const x = X(g), b = S("g", {}, svg);
-      S("line", { x1: x, x2: x, y1: Y(hi), y2: Y(q3), stroke: "var(--ink)", "stroke-width": 2.5 }, b);
-      S("line", { x1: x, x2: x, y1: Y(q1), y2: Y(lo), stroke: "var(--ink)", "stroke-width": 2.5 }, b);
-      [hi, lo].forEach(v => S("line", { x1: x - 26, x2: x + 26, y1: Y(v), y2: Y(v), stroke: "var(--ink)", "stroke-width": 2.5 }, b));
-      S("rect", { x: x - bw / 2, y: Y(q3), width: bw, height: Math.max(2, Y(q1) - Y(q3)), fill: GHEX[g], "fill-opacity": .22, stroke: GHEX[g], "stroke-width": 2.5, rx: 3 }, b);
-      S("line", { x1: x - bw / 2, x2: x + bw / 2, y1: Y(q2), y2: Y(q2), stroke: "var(--ink)", "stroke-width": 4 }, b);
+      const el_ = {
+        wHi: S("line", { x1: x, x2: x, stroke: "var(--ink)", "stroke-width": 2.5 }, b),
+        wLo: S("line", { x1: x, x2: x, stroke: "var(--ink)", "stroke-width": 2.5 }, b),
+        cHi: S("line", { x1: x - 26, x2: x + 26, stroke: "var(--ink)", "stroke-width": 2.5 }, b),
+        cLo: S("line", { x1: x - 26, x2: x + 26, stroke: "var(--ink)", "stroke-width": 2.5 }, b),
+        rect: S("rect", { x: x - bw / 2, width: bw, fill: GHEX[g], "fill-opacity": .22, stroke: GHEX[g], "stroke-width": 2.5, rx: 3 }, b),
+        med: S("line", { x1: x - bw / 2, x2: x + bw / 2, stroke: "var(--ink)", "stroke-width": 4 }, b)
+      };
+      geo.push({ el: el_, q1, q2, q3, lo, hi });
       boxes.push(b);
       const l1 = S("text", { x, y: box.b + 40, "text-anchor": "middle", style: `font-family:var(--font-head);font-weight:800;font-size:34px;fill:${GHEX[g]}` }, svg); l1.textContent = "G" + g;
       const l2 = S("text", { x, y: box.b + 70, "text-anchor": "middle", style: "font-size:19px;fill:var(--ink-3)" }, svg); l2.textContent = TCC.groups[g - 1].range;
-      // enxame determinístico: pontos não se sobrepõem
+      // enxame determinístico (calculado na escala inicial): pontos não se sobrepõem
       const placed = [];
       grp.slice().sort((a, b) => a.cv - b.cv).forEach(a => {
         const y = Y(a.cv); let off = 0, k = 0;
         const ok = o => placed.every(p => (p.x - (x + o)) ** 2 + (p.y - y) ** 2 > 18 * 18);
         while (!ok(off) && k < 30) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 9; }
         placed.push({ x: x + off, y });
-        const c = S("circle", { cx: x + off, cy: y, r: 9, fill: GHEX[g], stroke: "#fff", "stroke-width": 2, class: "box-pt" }, svg);
+        const c = S("circle", { cx: x + off, r: 9, fill: GHEX[g], stroke: "#fff", "stroke-width": 2, class: "box-pt" }, svg);
         c.addEventListener("mouseenter", e => { gsap.to(c, { attr: { r: 14 }, duration: .15 }); showTip(e, `<b>${a.pos}ª · ${a.name}</b> (${a.noc})${a.dq ? " *" : ""}<br><span class="t-sub">${a.time} · CV ${fmt(a.cv)}% · G${a.g}</span>`); });
         c.addEventListener("mouseleave", () => { gsap.to(c, { attr: { r: 9 }, duration: .15 }); hideTip(); });
-        pts.push(c);
-        if (a.cv > 20) outlier = { c, a, x: x + off, y };
+        pts.push({ c, cv: a.cv });
+        if (a.cv > 20) outlier = { c, a, x: x + off };
       });
     });
-    const ann = S("g", {}, svg);
-    // quebra do eixo: a outlier fica acima da escala
+    // quebra do eixo (só enquanto a outlier está fora da escala)
     const brk = S("path", { d: `M${box.l - 12},${box.t + 26} l10,-8 l10,8`, fill: "none", stroke: "var(--ink-3)", "stroke-width": 2.5 }, svg);
+    const ann = S("g", {}, svg);
+    let ring, t1, t2;
     if (outlier) {
-      S("circle", { cx: outlier.x, cy: outlier.y, r: 22, fill: "none", stroke: "var(--g4)", "stroke-width": 3 }, ann);
-      const t1 = S("text", { x: outlier.x - 34, y: outlier.y - 4, "text-anchor": "end", style: "font-family:var(--font-head);font-weight:700;font-size:28px;fill:var(--ink)" }, ann);
+      ring = S("circle", { cx: outlier.x, r: 22, fill: "none", stroke: "var(--g4)", "stroke-width": 3 }, ann);
+      t1 = S("text", { x: outlier.x - 34, "text-anchor": "end", style: "font-family:var(--font-head);font-weight:700;font-size:28px;fill:var(--ink)" }, ann);
       t1.textContent = outlier.a.name.replace(/^(\w)\w+ /, "$1. ").replace(/(\w)(\w*)$/, (m, f, r) => f + r.toLowerCase()) + " (" + outlier.a.noc + ")";
-      const t2 = S("text", { x: outlier.x - 34, y: outlier.y + 26, "text-anchor": "end", style: "font-size:20px;fill:var(--ink-2)" }, ann);
-      t2.textContent = outlier.a.pos + "ª · " + outlier.a.time + " · CV " + fmt(outlier.a.cv) + "% (fora da escala)";
+      t2 = S("text", { x: outlier.x - 34, "text-anchor": "end", style: "font-size:20px;fill:var(--ink-2)" }, ann);
+      t2.textContent = outlier.a.pos + "ª · " + outlier.a.time + " · CV " + fmt(outlier.a.cv) + "%";
     }
+    function render() {
+      const t = tVal();
+      ticks.forEach(({ v, line, lab }) => {
+        const vis = v <= sc.ymax + .01;
+        // abaixo de 16: todas as marcas, que se reduzem às múltiplas de 4 conforme a escala abre
+        const op = !vis ? 0 : (v % 4 === 0 ? 1 : (v > 16 ? 0 : 1 - t));
+        const y = Y(Math.min(v, sc.ymax));
+        line.setAttribute("y1", y); line.setAttribute("y2", y); line.style.opacity = op;
+        lab.setAttribute("y", y + 7); lab.style.opacity = op;
+      });
+      geo.forEach(({ el: e, q1, q2, q3, lo, hi }) => {
+        e.wHi.setAttribute("y1", Y(hi)); e.wHi.setAttribute("y2", Y(q3));
+        e.wLo.setAttribute("y1", Y(q1)); e.wLo.setAttribute("y2", Y(lo));
+        e.cHi.setAttribute("y1", Y(hi)); e.cHi.setAttribute("y2", Y(hi));
+        e.cLo.setAttribute("y1", Y(lo)); e.cLo.setAttribute("y2", Y(lo));
+        e.rect.setAttribute("y", Y(q3)); e.rect.setAttribute("height", Math.max(2, Y(q1) - Y(q3)));
+        e.med.setAttribute("y1", Y(q2)); e.med.setAttribute("y2", Y(q2));
+      });
+      pts.forEach(({ c, cv }) => c.setAttribute("cy", Y(cv)));
+      brk.style.opacity = 1 - Math.min(1, t * 3);
+      if (outlier) {
+        const oy = Y(outlier.a.cv);
+        ring.setAttribute("cy", oy); t1.setAttribute("y", oy - 4); t2.setAttribute("y", oy + 26);
+      }
+    }
+    ready = true;
+    render();
     header(el, tl);
     tl.from(boxes, { autoAlpha: 0, scaleY: 0, transformOrigin: "50% 100%", stagger: .12, duration: .5 }, .3)
+      .from(el.querySelector(".fig-title"), { autoAlpha: 0, duration: .5 }, .3)
       .from(el.querySelectorAll(".bullets li:not(.dist-out)"), { autoAlpha: 0, y: 14, stagger: .15, duration: .4 }, .6);
     step();
-    tl.from(pts, { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%", stagger: .012, duration: .25 })
+    tl.from(pts.map(p => p.c), { autoAlpha: 0, scale: 0, transformOrigin: "50% 50%", stagger: .012, duration: .25 })
       .from(el.querySelector(".hint"), { autoAlpha: 0, duration: .3 });
     step();
-    tl.from(ann, { autoAlpha: 0, duration: .5 })
+    // a escala "abre" até 28% e a atleta desce para a posição real
+    tl.fromTo(sc, { ymax: 16 }, { ymax: 28, duration: 1.6, ease: "power2.inOut", immediateRender: false })
+      .from(ann, { autoAlpha: 0, duration: .5 })
       .from(el.querySelector(".dist-out"), { autoAlpha: 0, y: 14, duration: .4 }, "<");
     step();
   };

@@ -260,3 +260,7 @@
 
 /* e-mails no final */
 .end-mail { text-align: center; line-height: 1.5; }
+
+/* título de figura (ABNT) */
+.fig-title { font-size: 23px; line-height: 1.35; color: var(--ink-2); margin-bottom: 18px; max-width: 980px; }
+.fig-title b { color: var(--ink); }
