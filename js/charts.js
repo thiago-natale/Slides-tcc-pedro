@@ -90,7 +90,7 @@
       runner.hideFragments(reduce);
       (e.detail.fx === "cover" && !reduce) ? runner.play() : runner.pause();
     });
-    tl.from(el.querySelector(".cover-logo"), { autoAlpha: 0, y: -20, duration: .6 }, 0)
+    tl.from(el.querySelectorAll(".cover-logos > *"), { autoAlpha: 0, y: -20, stagger: .12, duration: .6 }, 0)
       .from(el.querySelector(".cover-meta-top"), { autoAlpha: 0, duration: .6 }, .15)
       .from(el.querySelector(".cover-title"), { autoAlpha: 0, y: 30, duration: .8 }, .25)
       .from(el.querySelectorAll(".cover-people div"), { autoAlpha: 0, y: 16, stagger: .12, duration: .5 }, .6)

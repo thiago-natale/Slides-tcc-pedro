@@ -1,7 +1,10 @@
 /* ===================== CAPA ===================== */
 .s-cover { padding: 0; }
 .cover-left { position: absolute; left: 120px; top: 90px; width: 1060px; bottom: 54px; display: flex; flex-direction: column; z-index: 3; }
+.cover-logos { display: flex; align-items: center; gap: 36px; }
 .cover-logo { width: 200px; }
+.cover-logo-sep { width: 2px; height: 120px; background: var(--rule); }
+.cover-logo-oly { height: 160px; }
 .cover-meta-top { margin-top: 44px; font-family: var(--font-head); font-weight: 600; font-size: 26px; letter-spacing: .16em; text-transform: uppercase; color: var(--green); line-height: 1.4; }
 .cover-title { margin-top: 26px; font-family: var(--font-head); font-weight: 800; font-size: 84px; line-height: .98; text-transform: uppercase; }
 .cover-title span { color: var(--green); }

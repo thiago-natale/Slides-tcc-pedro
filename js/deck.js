@@ -73,6 +73,7 @@
     if (stepIdx < d.labels.length - 1) {
       stepIdx++; playTo(d, d.labels[stepIdx]); updateCourse(); broadcast();
     } else if (cur < N - 1) show(cur + 1);
+    else show(0); // após a chegada: volta à capa para o período de perguntas da banca
   }
 
   function prev() {
